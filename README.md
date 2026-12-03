@@ -6,8 +6,13 @@ Built for the way OpenWorks partners work: sit down with an owner, pick the prob
 
 ---
 
-## Start here: [00 Connect Your Systems](00-connect-your-systems/OWNER_GUIDE.md)
-Shows where QuickBooks, Square and Shopify plug in. It covers the official connector first, then a self-hosted adapter, then CSV exports, all through one `connections.example.json`.
+## Start here
+| | |
+|---|---|
+| **[00 Connect Your Systems](00-connect-your-systems/OWNER_GUIDE.md)** | QuickBooks, Square, Shopify and Stripe: official connector → **live read-only API** → CSV export |
+| **[Remote Server & Login](docs/REMOTE_SERVER_AND_LOGIN.md)** | Run the server for ChatGPT on the web or Claude remote connectors, with **OAuth sign-in** (Auth0/Entra/Okta) |
+| **[Measured Pilot Kit](pilot/PILOT_PLAN.md)** | Prove a workflow with a real local business: same-day, look-back or 4-week before/after, plus consent form and report tool |
+| **Any workflow's `OWNER_GUIDE.md`** | 5-minute demo quick start, checklist, data setup per system, ChatGPT/Claude install, schedule, prompts, input format, troubleshooting, workshop |
 
 ## The workflows
 
@@ -104,7 +109,7 @@ Custom GPTs are being retired (December 11, 2026) and Agent Builder and hosted E
 | Piece | ChatGPT | Claude |
 |---|---|---|
 | Instructions | Skill (`SKILL.md`, open Agent Skills standard) | Same `SKILL.md` |
-| Tools | MCP server (80 tools) in a portable Agent Plugins 1.0 bundle (`dist/chatgpt-plugin/`) | Same server in a Claude plugin (`dist/claude-plugin/`) |
+| Tools | MCP server (86 tools) in a portable Agent Plugins 1.0 bundle (`dist/chatgpt-plugin/`) | Same server in a Claude plugin (`dist/claude-plugin/`) |
 | Recurring runs | Workspace Agent with schedule + approvals | Scheduled task |
 | Quality checks | `evals/` (pytest, portable) | Same |
 
@@ -116,7 +121,12 @@ openworks/                        ← this folder
 │   ├── skills/<name>/SKILL.md    ← instructions ChatGPT/Claude follow
 │   ├── demo-data/demo.json       ← fictional business to practice on
 │   └── evals/test_*.py           ← automated checks
-├── openworks/                    ← Python engines + MCP server (80 tools)
+├── openworks/                    ← Python engines + MCP server (86 tools)
+│   └── platform/live.py, auth.py, pilot.py  ← live connectors, login, pilot
+├── docs/REMOTE_SERVER_AND_LOGIN.md
+├── pilot/                        ← pilot plan, consent form, measurement sheet, results
+├── env.example                   ← template for your private .env (API keys)
+├── Dockerfile                    ← hosted server
 ├── connections.example.json      ← where each business's systems are declared
 ├── dist/chatgpt-plugin/          ← plugin bundle for ChatGPT/Codex
 ├── dist/claude-plugin/           ← plugin bundle for Claude
@@ -148,7 +158,7 @@ Run one workflow's tests: `pytest 07-po-invoice-shipment-match -v`
 `dist/chatgpt-plugin/` follows OpenAI's portable **Agent Plugins 1.0** layout: a root `plugin.json` with `$schema`, only the ten portable top-level fields, OpenAI settings under `extensions."com.openai"`, `onboardingSkill` pointing to `connect-business-systems`, plus `mcp.json` (with `$schema` and a transport `type` per server) and `skills/`. `python tools/build.py` checks this layout every time it runs.
 
 - **Desktop / personal test:** this repo includes `.agents/plugins/marketplace.json`. Open the repo in the ChatGPT desktop app (or copy the entry into `~/.agents/plugins/marketplace.json`) and restart. The plugin runs the bundled server locally (`type: stdio`). Python and `pip install -r requirements.txt` are required.
-- **Workspace (ChatGPT Business on the web):** the web needs a hosted server. Deploy `python -m openworks.server --http`, add OAuth, then replace `mcp.json` with `mcp.remote.example.json` filled in. A workspace admin publishes it from **Plugins → Personal → ⋯ → Publish**.
+- **Workspace (ChatGPT Business on the web):** host the server with login. Step-by-step instructions are in [docs/REMOTE_SERVER_AND_LOGIN.md](docs/REMOTE_SERVER_AND_LOGIN.md), and there's a `Dockerfile`. Then replace `mcp.json` with `mcp.remote.example.json` filled in. A workspace admin publishes it from **Plugins → Personal → ⋯ → Publish**.
 - **Quick test without packaging:** **Plugins → + → Add custom MCP server**, then enter `https://<your-tunnel>/mcp`. Start the tunnel with `cloudflared tunnel --url http://localhost:8000`.
 
 ## Install in Claude
@@ -173,13 +183,15 @@ For Claude Desktop without the plugin system, add this to `%APPDATA%\Claude\clau
 
 ## Status and roadmap
 
-- [x] 37 workflows (16 general + 21 Hot Springs), 80 MCP tools, owner guides, skills, demo data, 119 automated checks
+- [x] 37 workflows (16 general + 21 Hot Springs), 86 MCP tools, owner guides, skills, demo data, 133 automated checks
 - [x] QuickBooks / Square / Shopify connection slots (official connector → adapter → CSV)
 - [x] Plugin bundles in OpenAI's portable Agent Plugins 1.0 format and Claude's plugin format, validated on every build
 - [x] Approval queue + audit log for every outbound action
-- [ ] Live connectors in place of file exports (QuickBooks, Square, Shopify, Stripe)
-- [ ] Login (OAuth) for the remote server
-- [ ] Measured pilot with a local business. Each guide has a before/after table ready.
+- [x] Live read-only connectors for QuickBooks, Square, Shopify and Stripe (`live_status`, `live_pull`). Keys stay in a private `.env`, and write calls are blocked in code.
+- [x] OAuth login for the remote server: JWT verification against any OIDC provider, an owner-only approval permission, and the server refuses to run publicly without login
+- [x] Measured-pilot kit: plan, consent form, measurement sheet and `pilot_*` tools that produce a before/after report
+- [ ] First real pilot result (run [pilot/PILOT_PLAN.md](pilot/PILOT_PLAN.md) with a local business)
+- [ ] First live connection to real QuickBooks/Square/Shopify/Stripe accounts and a real Auth0 tenant (code is tested against recorded API formats and real JWTs, not yet against live accounts)
 
 **Still to verify before publishing:**
 - the `policy` values in `.agents/plugins/marketplace.json` (OpenAI's docs name the fields; the values here are placeholders)

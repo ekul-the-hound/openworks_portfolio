@@ -12,7 +12,8 @@ metadata:
 Monthly IOLTA three-way reconciliation, a deadline calendar and a first-pass conflict check.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **Stripe:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Payouts and Invoices exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Bank balance; Trust ledger balance; Client ledger balances; Trigger dates and rules.

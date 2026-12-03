@@ -12,7 +12,7 @@ metadata:
 A schedule that matches your busy hours - so you're not paying four people to stand around at 3pm.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Hourly sales (POS); Current schedule (7shifts/Homebase/Sheet); Target sales per labor hour.

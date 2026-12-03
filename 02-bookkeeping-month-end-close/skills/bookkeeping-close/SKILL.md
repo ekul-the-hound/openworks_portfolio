@@ -12,7 +12,7 @@ metadata:
 Categorized books, flagged problems and an accountant-ready close packet every month.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Bank/card transactions (QuickBooks or Xero connection, read-only to start; or CSV exports); Bank statement ending balances; Receipts (photos or email) - optional.

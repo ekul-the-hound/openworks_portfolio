@@ -1,9 +1,9 @@
 """MCP tools for the shared Hot Springs layer and the 20 Hot Springs workflows."""
 from datetime import date
 
-from mcp.types import ToolAnnotations
+from mcp.types import ToolAnnotations  # noqa: F401
 
-from .platform import calendar as cal, compliance, connections
+from .platform import calendar as cal, compliance, connections, live, pilot
 from .hotsprings import (restaurant, str_host, lodging, bar, medical, dental, chiro, spa, salon, realestate, hvac,
                          contractor, lawn, auto, retail, marina, seniorcare, law, cpa, fitness, trainer)
 
@@ -276,3 +276,50 @@ def register(mcp, approvals, conn):
         and lead -> trial -> member conversion by source."""
         return {"adherence": trainer.adherence(clients), "progression": trainer.progression(log),
                 "funnel": trainer.trial_funnel(leads or [])}
+
+    # ---------------- live connectors ----------------
+    @tool
+    def live_status() -> dict:
+        """Which live read-only connectors (QuickBooks, Square, Shopify, Stripe) have credentials set.
+        Shows variable names only, never values."""
+        return live.status()
+
+    @tool
+    def live_pull(system: str, dataset: str, start: str = "", end: str = "", options: dict | None = None) -> dict:
+        """Pull data straight from QuickBooks / Square / Shopify / Stripe (read-only) in the same shape the
+        workflows use. system: quickbooks|square|shopify|stripe. See live_status for datasets.
+        Dates YYYY-MM-DD. options: {location_id} or {location_ids} for Square."""
+        try:
+            rows = live.pull(system, dataset, start, end, options)
+        except live.NotConfigured as e:
+            return {"error": str(e), "fix": "See 00-connect-your-systems/OWNER_GUIDE.md, section 'Live connectors'."}
+        except live.ReadOnlyViolation as e:
+            return {"error": str(e)}
+        return {"system": system, "dataset": dataset, "rows": rows, "count": len(rows) if isinstance(rows, list) else 1}
+
+    # ---------------- measured pilot ----------------
+    def _pilot_tool(fn):
+        return mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False))(fn)
+
+    @_pilot_tool
+    def pilot_start(business: str, business_type: str, workflow: str, metrics: list[dict]) -> dict:
+        """Start a measured pilot. metrics: [{name, unit, better: lower|higher}] (1-3 metrics from the owner guide's
+        before/after table)."""
+        return {"pilot_id": pilot.start(conn, business, business_type, workflow, metrics)}
+
+    @_pilot_tool
+    def pilot_measure(pilot_id: int, phase: str, values: dict[str, float], how_measured: str) -> dict:
+        """Record baseline or after measurements. phase: baseline|after. Measure the same way both times."""
+        pilot.measure(conn, pilot_id, phase, values, how_measured)
+        return pilot.results(conn, pilot_id)
+
+    @_pilot_tool
+    def pilot_consent(pilot_id: int, consent: bool, publish_name: str = "") -> dict:
+        """Record whether the owner signed the consent form to publish results (and the name to use)."""
+        pilot.set_consent(conn, pilot_id, consent, publish_name)
+        return {"pilot_id": pilot_id, "consent": consent}
+
+    @tool
+    def pilot_report(pilot_id: int) -> dict:
+        """Before/after table and a markdown write-up for the portfolio / application."""
+        return {"results": pilot.results(conn, pilot_id), "markdown": pilot.report_markdown(conn, pilot_id)}

@@ -60,7 +60,7 @@ def test_every_guide_tool_exists_on_server():
     from spec_hs import HS
     from openworks import server
     names = {t.name for t in asyncio.run(server.mcp.list_tools())}
-    assert len(WORKFLOWS) == 16 and len(HS) == 20
+    assert len(WORKFLOWS) == 16 and len(HS) == 21
     for w in WORKFLOWS + HS:
         for t in w["tools"]:
             assert t in names, (w["slug"], t)
@@ -83,7 +83,7 @@ def test_demand_calendar_knows_hot_springs():
 def test_connections_example_has_all_three_slots():
     from openworks.platform import connections
     st = connections.status()
-    assert {st[s]["provider"] for s in st} == {"quickbooks_online", "square", "shopify"}
+    assert {st[s]["provider"] for s in st} == {"quickbooks_online", "square", "shopify", "stripe"}
     assert all(s["write_policy"] in ("draft_only", "approval_required") for s in st.values())
 
 def test_phi_guard():

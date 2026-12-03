@@ -12,8 +12,8 @@ metadata:
 Find over-pours and shrink by SKU, order the right kegs for race weekends, and check promos before they post.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Item sales (Square); Weekly counts in oz/units; Invoices/received (QuickBooks); Promo text.

@@ -12,8 +12,8 @@ metadata:
 See which nights are filling faster or slower than last year and set rates and minimum stays before race weekends.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Rooms on the books by night (PMS export); Same-time-last-year on the books; Departures/stayovers.

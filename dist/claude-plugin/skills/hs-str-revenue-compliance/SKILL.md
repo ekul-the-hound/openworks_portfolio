@@ -12,7 +12,7 @@ metadata:
 Catch underpriced race weekends, fill orphan nights, close owner statements and never miss the city license.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Nightly rates and bookings (PMS export); Comp median rates (AirDNA/AirROI CSV or manual); PMS payouts + bank deposits; License expiration date and max occupancy.

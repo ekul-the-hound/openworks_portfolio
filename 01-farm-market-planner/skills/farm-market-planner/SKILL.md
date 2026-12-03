@@ -12,7 +12,7 @@ metadata:
 Know what to pick, what to load and what to charge before every market.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Past market sales (Square/Shopify export or a simple Sheet: date, market, crop, brought, sold, price); Harvest on hand this week (rough counts are fine); Truck capacity in pounds.

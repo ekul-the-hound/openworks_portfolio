@@ -11,8 +11,8 @@
             "client": {
               "mode": "dcr"
             },
-            "authorizationUrl": "https://YOUR-HOST/oauth/authorize",
-            "tokenUrl": "https://YOUR-HOST/oauth/token",
+            "authorizationUrl": "https://YOUR-TENANT.us.auth0.com/authorize",
+            "tokenUrl": "https://YOUR-TENANT.us.auth0.com/oauth/token",
             "baseScopes": [
               "openworks:read"
             ]

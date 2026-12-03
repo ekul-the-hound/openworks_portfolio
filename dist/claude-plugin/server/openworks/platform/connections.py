@@ -3,7 +3,7 @@
 Order of preference for every workflow:
   1. official_connector - the vendor's own ChatGPT plugin / Claude connector (Intuit QuickBooks,
      Square remote MCP at https://mcp.squareup.com/mcp, Shopify). The AI calls those tools directly.
-  2. kit_mcp_adapter    - adapters in this kit (see ADAPTERS) for self-hosted setups.
+  2. live_api           - this kit's read-only API connectors (openworks/platform/live.py; keys in .env).
   3. csv                - exports dropped in a folder. Always works; used by the demo data.
 
 Copy connections.example.json to $OPENWORKS_DATA/connections.json (outside the repo). Never put secrets in it.
@@ -14,10 +14,10 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SYSTEMS = ("accounting", "pos_payments", "ecommerce")
+SYSTEMS = ("accounting", "pos_payments", "ecommerce", "online_payments")
 
 def data_dir() -> Path:
-    return Path(os.environ.get("OPENWORKS_DATA", ROOT / ".openworks-data"))
+    return Path(os.environ.get("OPENWORKS_DATA", Path.home() / "openworks-data"))
 
 def load(path: str | Path | None = None) -> dict:
     p = Path(path) if path else data_dir() / "connections.json"
@@ -65,6 +65,10 @@ def quickbooks_ar_aging(rows):
              "days_past_due": int(r.get("Past Due") or r.get("days_past_due") or 0)} for r in rows]
 
 ADAPTERS = {
+    "stripe": {"official": "Stripe connector/plugin if available in your ChatGPT/Claude workspace",
+               "self_hosted": "live_api with a RESTRICTED read-only key (rk_live_...)",
+               "csv": ["Payouts", "Invoices", "Balance transactions"],
+               "scopes": ["Read: Payouts, Invoices, Balance transactions, Customers"]},
     "quickbooks_online": {"official": "Intuit QuickBooks plugin (ChatGPT) / QuickBooks connector (Claude)",
                           "self_hosted": "github.com/intuit/quickbooks-online-mcp-server (your own Intuit app + OAuth)",
                           "csv": ["P&L", "A/R Aging Detail", "Transaction Detail by Account"],

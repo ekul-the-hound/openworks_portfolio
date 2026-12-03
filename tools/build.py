@@ -19,6 +19,7 @@ from spec import WORKFLOWS as GENERAL          # noqa: E402
 from spec_hs import HS                         # noqa: E402
 from demo import DEMO, EVALS, HEADER           # noqa: E402
 from demo_hs import DEMO_HS, EVALS_HS          # noqa: E402
+import guide as G                              # noqa: E402
 
 VERSION = "1.1.0"
 PLUGIN_NAME = "openworks-workflow-kit"
@@ -27,7 +28,7 @@ SCHEMA_MCP = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 
 # which business systems each general workflow reads
 SYSTEMS_BY_MODULE = {
-    "farm": ["pos_payments"], "bookkeeper": ["accounting"], "receivables": ["accounting", "pos_payments"],
+    "farm": ["pos_payments"], "bookkeeper": ["accounting"], "receivables": ["accounting", "online_payments"],
     "ads": ["pos_payments", "ecommerce"], "content": ["pos_payments", "ecommerce"], "trades": ["accounting"],
     "matching": ["accounting"], "freight": ["ecommerce"], "vendors": ["accounting", "pos_payments"],
     "inventory": ["pos_payments", "ecommerce"], "cashrec": ["pos_payments", "accounting"], "pricing": ["pos_payments"],
@@ -35,6 +36,9 @@ SYSTEMS_BY_MODULE = {
 }
 for w in GENERAL:
     w.setdefault("systems", SYSTEMS_BY_MODULE.get(w["module"], []))
+for w in HS:
+    if w["name"] in ("hs-gym-trainer-ops", "hs-fitness-churn", "hs-law-firm-trust"):
+        w["systems"] = list(dict.fromkeys(w["systems"] + ["online_payments"]))
 ALL = GENERAL + HS
 DEMO_ALL = {**DEMO, **DEMO_HS}
 EVALS_ALL = {**EVALS, **EVALS_HS}
@@ -46,108 +50,13 @@ SYSTEM_TEXT = {
                      "Transactions, Item Sales and Payouts exports", "read scopes only; anything that changes Square needs approval"),
     "ecommerce": ("Shopify", "the **Shopify** plugin (ChatGPT) or connector (Claude); approve the access level in Shopify admin",
                   "Orders, Products and Inventory exports", "read scopes only; never hand-make API tokens for AI tools"),
+    "online_payments": ("Stripe", "a Stripe connector if your workspace has one", "Payouts and Invoices exports",
+                        "restricted read-only key; no charges or refunds by AI"),
 }
 
 
 def bullets(xs):
     return "\n".join(f"- {x}" for x in xs)
-
-
-def connections_section(w):
-    if not w["systems"]:
-        return ("## Connect your systems\nThis workflow doesn't need accounting or POS data. "
-                "Its inputs come from email, documents or a Sheet (see *What you need*).\n")
-    rows = ["| System | Best: official connector | Fallback: CSV export | Rule |", "|---|---|---|---|"]
-    for s in w["systems"]:
-        name, official, csv, rule = SYSTEM_TEXT[s]
-        rows.append(f"| {name} | {official} | {csv} | {rule} |")
-    return ("## Connect your systems\n"
-            "Fill in `connections.json` (copy `connections.example.json` from the repo root; see "
-            "[00-connect-your-systems](../00-connect-your-systems/OWNER_GUIDE.md)). The AI tries the official "
-            "connector first, then this kit's adapter, then CSV exports.\n\n" + "\n".join(rows) +
-            "\n\nUsing Toast, Clover, Xero or another system? Put its exports in the `csv` slot. The workflow reads the same columns.\n")
-
-
-def owner_guide(w):
-    primary, secondary = w["metric"]
-    hs = w["slug"].split("-")[1] == "hs"
-    extra = ""
-    if w.get("current"):
-        extra += f"\n## How this goes beyond today's tools\n**What's out there now:** {w['current']}\n\n**What this adds:** {w['advanced']}\n"
-    if w.get("compliance"):
-        extra += f"\n## Compliance notes\n{w['compliance']} These are pointers, not legal advice.\n"
-    local = ("\n> **Built for Hot Springs, AR.** Uses the shared Hot Springs demand calendar: Oaklawn race days and stakes "
-             "(2026–27 meet), lake season, the Jan–Feb lull, holidays and your own local-events list.\n") if hs else ""
-    return f"""# {w['title']}
-
-**{w['tagline']}**
-{local}
-| | |
-|---|---|
-| Who it's for | {w['who']} |
-| Runs on | ChatGPT Business (plugin + Workspace Agent) or Claude (skill + MCP) |
-| Schedule | {w['schedule']} |
-| Connects to | {w['connectors']} |
-| Main result to measure | {primary} |
-
-## The problem, in the owner's words
-{w['problem']}
-
-## What you get
-{w['weekly']}
-{extra}
-## What you need before you start
-{bullets(w['needs'])}
-
-{connections_section(w)}
-## Set it up in ChatGPT (about 15 minutes)
-1. Use a **ChatGPT Business** workspace (OpenWorks businesses get 3 months free). Workspace Agents and admin-managed plugins are workspace features.
-2. Install the **{PLUGIN_NAME}** plugin (`dist/chatgpt-plugin/`). See the main README, *Install in ChatGPT*. The `{w['name']}` skill comes with it.
-3. Connect your systems as shown above. Start **read-only** wherever the app offers it.
-4. Create a **Workspace Agent** named "{w['title']}". Give it the `{w['name']}` skill, set the schedule (**{w['schedule']}**) and require approval for everything under *What never happens automatically*.
-5. Run it once by hand with the demo prompt below, then on your own data.
-
-## Set it up in Claude (about 10 minutes)
-1. Install `dist/claude-plugin/` (see the main README, *Install in Claude*). The skill and MCP server come with it.
-2. Connect QuickBooks / Square / Shopify through Claude's connectors.
-3. To run it on a schedule, create a scheduled task: {w['schedule']}.
-
-## Try it with the demo data
-> {w['demo_prompt']}
-
-The demo business is fictional.
-
-## Run it yourself (the routine)
-{chr(10).join(f"{i}. {s}" for i, s in enumerate(w['steps'], 1))}
-
-## What never happens automatically
-{bullets(w['approvals'])}
-
-Proposed actions go to the OpenWorks approval queue (`list_pending_approvals` / `decide_approval`) with an audit log.
-
-## Your data
-{w['data']}
-
-## How we'll know it worked
-| Measure | Before | After 4 weeks |
-|---|---|---|
-| {primary} | | |
-| {secondary} | | |
-
-## Quality checks (evals)
-```powershell
-pytest {w['slug']} -v
-```
-
-## Limits
-{w['limits'] or 'Results depend on the quality of the exports; start with 4–8 weeks of history.'}
-
-## 60-minute workshop outline
-{chr(10).join(f"{i}. {s}" for i, s in enumerate(w['workshop'], 1))}
-
-## Tools this workflow uses
-{", ".join(f"`{t}`" for t in w['tools'])}
-"""
 
 
 def data_sources(w):
@@ -156,8 +65,8 @@ def data_sources(w):
     lines = []
     for s in w["systems"]:
         name, official, csv, _ = SYSTEM_TEXT[s]
-        lines.append(f"- **{name}:** if its official connector is available in this chat, use it. Otherwise use this kit's "
-                     f"adapter (`connections_status`). Otherwise ask for CSV exports ({csv}).")
+        lines.append(f"- **{name}:** if its official connector is available in this chat, use it. Otherwise, if `live_status` "
+                     f"shows it configured, use `live_pull`. Otherwise ask for CSV exports ({csv}).")
     return "\n".join(lines)
 
 
@@ -212,26 +121,29 @@ metadata:
 # Connect business systems
 
 1. Ask what the business uses for **accounting** (QuickBooks Online, Xero, spreadsheet), **POS/payments** (Square, Toast, Clover) and **online store** (Shopify, Square Online, none).
-2. Call `connections_status` to see what is configured.
+2. Call `connections_status` (which system each slot uses) and `live_status` (which live API keys are set).
 3. For each system, recommend the **official connector first**:
    - QuickBooks Online: ChatGPT → Plugins → search "Intuit QuickBooks" → Connect (U.S. only). Claude → Connectors → QuickBooks.
    - Square: remote MCP `https://mcp.squareup.com/mcp`, sign in with Square. Ask for read access only.
    - Shopify: install the Shopify plugin/connector; the owner approves the access level in Shopify admin.
-4. If no official connector is possible, use **CSV exports**. Tell the owner exactly which reports to export (see `connections_status` → adapters → csv) and where to save them (`connections.json` → csv paths).
-5. Help them fill `connections.json` (copied from `connections.example.json`). **Never** put passwords, tokens or account numbers in it.
-6. Confirm the approval rules: nothing is sent, posted, paid or changed without the owner's approval.
-7. Optional: call `check_eligibility` for the OpenWorks program (independent U.S. business; not SaaS, VC- or PE-backed).
+   - Stripe: a Stripe connector if offered; otherwise a restricted read-only key (rk_live_...) for the live API.
+4. For scheduled runs without a chat open, use the **live API**: keys go in the private `.env` file (never in chat) - walk the owner through 00-connect-your-systems/OWNER_GUIDE.md. Test with `live_pull`.
+5. Otherwise use **CSV exports**. Tell the owner exactly which reports to export (see `connections_status` → adapters → csv) and where to save them (`connections.json` → csv paths).
+6. Help them fill `connections.json` (copied from `connections.example.json`). **Never** put passwords, tokens or account numbers in it.
+7. Confirm the approval rules: nothing is sent, posted, paid or changed without the owner's approval.
+8. Optional: call `check_eligibility` for the OpenWorks program (independent U.S. business; not SaaS, VC- or PE-backed).
 """
 
 
 def build_folders():
+    ref = G.tool_reference()
     for w in ALL:
         d = ROOT / w["slug"]
         sk = d / "skills" / w["name"]
         sk.mkdir(parents=True, exist_ok=True)
         (d / "demo-data").mkdir(exist_ok=True)
         (d / "evals").mkdir(exist_ok=True)
-        (d / "OWNER_GUIDE.md").write_text(owner_guide(w), encoding="utf-8")
+        (d / "OWNER_GUIDE.md").write_text(G.guide(w, DEMO_ALL[w["slug"]], ref, hs="-hs-" in w["slug"]), encoding="utf-8")
         (sk / "SKILL.md").write_text(skill_md(w), encoding="utf-8")
         (d / "demo-data" / "demo.json").write_text(json.dumps(DEMO_ALL[w["slug"]], indent=2, ensure_ascii=False), encoding="utf-8")
         (d / "evals" / f"test_{w['name'].replace('-', '_')}.py").write_text(HEADER + EVALS_ALL[w["slug"]], encoding="utf-8")
@@ -253,8 +165,8 @@ def build_plugins():
     dist = ROOT / "dist"
     if dist.exists():
         shutil.rmtree(dist)
-    desc = ("37 small-business AI workflows (16 general + 21 for Hot Springs, AR business types) with QuickBooks, Square "
-            "and Shopify connection slots and owner approval on every action.")
+    desc = ("37 small-business AI workflows (16 general + 21 for Hot Springs, AR business types) with live QuickBooks, Square, "
+            "Shopify and Stripe connectors, OAuth login for the remote server, a measured-pilot kit and owner approval on every action.")
     for target in ("chatgpt-plugin", "claude-plugin"):
         p = dist / target
         for w in ALL:
@@ -303,7 +215,8 @@ def build_plugins():
             "type": "streamable-http", "url": "https://YOUR-HOST/mcp",
             "extensions": {"com.openai": {"auth": {
                 "type": "oauth", "client": {"mode": "dcr"},
-                "authorizationUrl": "https://YOUR-HOST/oauth/authorize", "tokenUrl": "https://YOUR-HOST/oauth/token",
+                "authorizationUrl": "https://YOUR-TENANT.us.auth0.com/authorize",
+                "tokenUrl": "https://YOUR-TENANT.us.auth0.com/oauth/token",
                 "baseScopes": ["openworks:read"]}}}}}})
 
     # --- Claude: .claude-plugin/plugin.json + .mcp.json + skills/

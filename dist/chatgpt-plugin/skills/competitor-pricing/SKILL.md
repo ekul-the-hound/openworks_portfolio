@@ -12,7 +12,7 @@ metadata:
 See where your prices sit against nearby competitors and get capped, margin-safe suggestions.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Your price list and unit costs; 3-6 competitors (the skill researches their public menus/prices).

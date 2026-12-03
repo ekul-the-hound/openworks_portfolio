@@ -12,7 +12,7 @@ metadata:
 Know by mid-month if you'll hit the production goal, and how many hygiene openings recall should fill.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Day sheet / production summary (Dentrix, Eaglesoft, Open Dental); Recall due vs scheduled counts; Deposits by payer (QuickBooks).

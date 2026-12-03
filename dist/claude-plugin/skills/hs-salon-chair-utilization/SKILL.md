@@ -12,7 +12,7 @@ metadata:
 Fill empty chairs with clients who are overdue - only the ones who said yes to texts.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Visit history (Square Appointments); Stylist capacity and booked hours; SMS consent list.

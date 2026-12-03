@@ -9,3 +9,4 @@ __pycache__/
 .openworks-data/
 connections.json
 local-events.csv
+.env

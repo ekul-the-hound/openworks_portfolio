@@ -1,40 +1,110 @@
 {
-  "$comment": "Copy to %OPENWORKS_DATA%\\connections.json (outside the repo). Never put passwords, tokens or account numbers here. 'mode' order = what the AI tries first.",
-  "business": { "name": "", "timezone": "America/Chicago", "location": "Hot Springs, AR", "type": "" },
-
+  "$comment": "Copy to %USERPROFILE%\\openworks-data\\connections.json (outside the repo). No secrets here - API keys go in .env. 'mode' order = what the AI tries first: official connector in ChatGPT/Claude -> live_api (this kit, read-only) -> csv exports.",
+  "business": {
+    "name": "",
+    "timezone": "America/Chicago",
+    "location": "Hot Springs, AR",
+    "type": ""
+  },
   "accounting": {
     "provider": "quickbooks_online",
-    "mode": ["official_connector", "kit_mcp_adapter", "csv"],
-    "official_connector": { "chatgpt_plugin": "Intuit QuickBooks", "claude_connector": "QuickBooks" },
-    "kit_mcp_adapter": { "realm_id": "<QBO_REALM_ID>", "oauth": "set during connection; not stored here" },
-    "csv": { "profit_and_loss": "./exports/qbo_pl.csv", "ar_aging": "./exports/qbo_ar_aging.csv", "transactions": "./exports/qbo_transactions.csv" },
-    "write_policy": "draft_only"
+    "mode": [
+      "official_connector",
+      "live_api",
+      "csv"
+    ],
+    "official_connector": {
+      "chatgpt_plugin": "Intuit QuickBooks",
+      "claude_connector": "QuickBooks"
+    },
+    "csv": {
+      "profit_and_loss": "./exports/qbo_pl.csv",
+      "ar_aging": "./exports/qbo_ar_aging.csv",
+      "transactions": "./exports/qbo_transactions.csv"
+    },
+    "write_policy": "draft_only",
+    "live_api": {
+      "env": "QBO_CLIENT_ID, QBO_CLIENT_SECRET, QBO_REFRESH_TOKEN, QBO_REALM_ID"
+    }
   },
-
   "pos_payments": {
     "provider": "square",
-    "mode": ["official_remote_mcp", "kit_mcp_adapter", "csv"],
-    "official_remote_mcp": { "url": "https://mcp.squareup.com/mcp", "auth": "oauth" },
-    "location_ids": ["<SQUARE_LOCATION_ID>"],
-    "scopes_requested": ["MERCHANT_PROFILE_READ", "PAYMENTS_READ", "ORDERS_READ", "ITEMS_READ", "INVENTORY_READ", "PAYOUTS_READ"],
-    "csv": { "transactions": "./exports/square_transactions.csv", "item_sales": "./exports/square_items.csv", "payouts": "./exports/square_payouts.csv" },
-    "write_policy": "approval_required"
+    "mode": [
+      "official_remote_mcp",
+      "live_api",
+      "csv"
+    ],
+    "official_remote_mcp": {
+      "url": "https://mcp.squareup.com/mcp",
+      "auth": "oauth"
+    },
+    "location_ids": [
+      "<SQUARE_LOCATION_ID>"
+    ],
+    "scopes_requested": [
+      "MERCHANT_PROFILE_READ",
+      "PAYMENTS_READ",
+      "ORDERS_READ",
+      "ITEMS_READ",
+      "INVENTORY_READ",
+      "PAYOUTS_READ"
+    ],
+    "csv": {
+      "transactions": "./exports/square_transactions.csv",
+      "item_sales": "./exports/square_items.csv",
+      "payouts": "./exports/square_payouts.csv"
+    },
+    "write_policy": "approval_required",
+    "live_api": {
+      "env": "SQUARE_ACCESS_TOKEN"
+    }
   },
-
   "ecommerce": {
     "provider": "shopify",
-    "mode": ["official_connector", "kit_mcp_adapter", "csv"],
+    "mode": [
+      "official_connector",
+      "live_api",
+      "csv"
+    ],
     "shop_domain": "<your-store>.myshopify.com",
     "admin_api": "graphql",
-    "scopes_requested": ["read_orders", "read_products", "read_inventory"],
-    "csv": { "orders": "./exports/shopify_orders.csv", "products": "./exports/shopify_products.csv" },
+    "scopes_requested": [
+      "read_orders",
+      "read_products",
+      "read_inventory"
+    ],
+    "csv": {
+      "orders": "./exports/shopify_orders.csv",
+      "products": "./exports/shopify_products.csv"
+    },
+    "write_policy": "approval_required",
+    "live_api": {
+      "env": "SHOPIFY_SHOP, SHOPIFY_ACCESS_TOKEN"
+    }
+  },
+  "online_payments": {
+    "provider": "stripe",
+    "mode": [
+      "official_connector",
+      "live_api",
+      "csv"
+    ],
+    "live_api": {
+      "env": "STRIPE_API_KEY (restricted, read-only key)"
+    },
+    "csv": {
+      "payouts": "./exports/stripe_payouts.csv",
+      "invoices": "./exports/stripe_invoices.csv"
+    },
     "write_policy": "approval_required"
   },
-
   "other_systems": {
     "$comment": "Optional: PMS (Guesty/Hostaway/OwnerRez), Jobber/Housecall Pro, Dentrix/Open Dental summary reports, Mindbody. CSV paths here.",
     "exports": {}
   },
-
-  "local_signals": { "hot_springs_calendar": "builtin", "events_csv": "./local-events.csv", "weather": "optional" }
+  "local_signals": {
+    "hot_springs_calendar": "builtin",
+    "events_csv": "./local-events.csv",
+    "weather": "optional"
+  }
 }

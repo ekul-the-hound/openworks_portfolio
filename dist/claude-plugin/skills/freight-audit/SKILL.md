@@ -12,7 +12,7 @@ metadata:
 Check every shipping charge against your contracted rates and file the refunds.
 
 ## Data sources (try in order)
-- **Shopify:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Orders, Products and Inventory exports).
+- **Shopify:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Orders, Products and Inventory exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Carrier invoice CSV exports (UPS/FedEx/USPS/LTL); Your contracted rate card (or published rates).

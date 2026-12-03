@@ -12,8 +12,8 @@ metadata:
 A plain-English answer every Monday: is my ad money working, and should I move any of it?
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
-- **Shopify:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Orders, Products and Inventory exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Shopify:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Orders, Products and Inventory exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Ad platform reports (Meta, Google Ads, TikTok - export or connector); Sales by week (Square/Shopify/QuickBooks).

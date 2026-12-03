@@ -12,8 +12,8 @@ metadata:
 Get paid faster without awkward calls: ranked overdue list, polite reminders you approve, pay-now links.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **Stripe:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Payouts and Invoices exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Open invoices (QuickBooks/Xero/Square/Stripe or a Sheet); Customer contact info and whether they agreed to texts; Payment link provider (Stripe, Square or QuickBooks Payments).

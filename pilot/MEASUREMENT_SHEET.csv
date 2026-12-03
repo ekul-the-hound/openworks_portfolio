@@ -1,0 +1,3 @@
+business,workflow,metric,unit,better,phase,date,value,how_measured,notes
+Example Electric,06 Trades Estimating,hours from site visit to quote sent,hours,lower,baseline,2026-12-04,26,median of last 10 quotes (calendar vs email timestamp),
+Example Electric,06 Trades Estimating,hours from site visit to quote sent,hours,lower,after,2026-12-11,3.5,median of next 10 quotes (calendar vs email timestamp),setup took 90 min

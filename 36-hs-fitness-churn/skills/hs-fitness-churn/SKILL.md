@@ -12,7 +12,8 @@ metadata:
 Spot members who are about to quit and fix class times that don't fill.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Stripe:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Payouts and Invoices exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Visits last 4 weeks vs prior 4; Failed payments (Square); Class capacity and attendance.

@@ -12,8 +12,8 @@ metadata:
 Never run out of your bestsellers; stop buying what doesn't move.
 
 ## Data sources (try in order)
-- **Square:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
-- **Shopify:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (Orders, Products and Inventory exports).
+- **Square:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Transactions, Item Sales and Payouts exports).
+- **Shopify:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (Orders, Products and Inventory exports).
 
 ## Before you start
 - Confirm the business and period. Needed: POS item sales (Square, Shopify, Lightspeed or CSV); On-hand counts; Vendor lead times and case sizes.

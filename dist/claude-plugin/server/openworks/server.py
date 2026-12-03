@@ -9,10 +9,14 @@ import argparse
 import os
 
 from mcp.server.mcpserver import MCPServer
+
+from .platform import envfile as _envfile
+_envfile.load()   # private .env (API keys, login settings) before anything reads the environment
 from mcp.types import ToolAnnotations
 
 from .platform.db import connect
 from .platform import approvals, nl
+from .platform import auth as ow_auth
 from .farm import engine as farm
 from .bookkeeper import engine as books
 from .receivables import engine as coll
@@ -37,8 +41,12 @@ _categorizer = books.Categorizer()
 READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 
+_verifier, _auth = ow_auth.server_auth()
+
 mcp = MCPServer(
     name="openworks",
+    token_verifier=_verifier,
+    auth=_auth,
     instructions=(
         "OpenWorks: 37 small-business workflows (16 general + 21 for Hot Springs, AR business types) (farm, books, collections, ads, content, trades, PO matching, freight audit, "
         "vendor prices, inventory, cash reconciliation, competitor pricing, B2B outreach, lead response, knowledge base, scheduling). "
@@ -324,7 +332,10 @@ def list_pending_approvals() -> list[dict]:
 
 @mcp.tool(annotations=WRITE)
 def decide_approval(approval_id: int, approve: bool, reason: str = "") -> dict:
-    """Approve or reject a queued item. Only call this when the owner has explicitly said so."""
+    """Approve or reject a queued item. Only call this when the owner has explicitly said so.
+    Over the remote server this needs the openworks:approve scope (give it only to the owner)."""
+    if not ow_auth.has_scope(ow_auth.APPROVE_SCOPE):
+        return {"approval_id": approval_id, "error": "Your login doesn't have permission to approve (openworks:approve)."}
     approvals.decide(conn, approval_id, approve, reason)
     return {"approval_id": approval_id, "approved": approve}
 
@@ -345,6 +356,12 @@ def main():
     p.add_argument("--port", type=int, default=8000)
     a = p.parse_args()
     if a.http:
+        mode = os.environ.get("OPENWORKS_AUTH_MODE", "none").lower()
+        if not ow_auth.safe_to_bind(a.host, mode):
+            raise SystemExit("Refusing to listen on a public address without login. Set OPENWORKS_AUTH_MODE=oauth "
+                             "(see docs/REMOTE_SERVER_AND_LOGIN.md) or use --host 127.0.0.1.")
+        if mode == "none":
+            print("OpenWorks: no login (local only). Do not point a public tunnel at this without OPENWORKS_AUTH_MODE.")
         mcp.run("streamable-http", host=a.host, port=a.port)
     else:
         mcp.run("stdio")

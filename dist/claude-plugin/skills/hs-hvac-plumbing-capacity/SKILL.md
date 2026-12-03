@@ -12,7 +12,7 @@ metadata:
 Forecast calls from the weather, stop buying leads you can't run, and sell maintenance agreements on slow days.
 
 ## Data sources (try in order)
-- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise use this kit's adapter (`connections_status`). Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
+- **QuickBooks Online:** if its official connector is available in this chat, use it. Otherwise, if `live_status` shows it configured, use `live_pull`. Otherwise ask for CSV exports (P&L, A/R Aging Detail, Transaction Detail exports).
 
 ## Before you start
 - Confirm the business and period. Needed: Average calls/day; 7-day high/low forecast; Number of techs; Customer list with 24-month spend and equipment age.
