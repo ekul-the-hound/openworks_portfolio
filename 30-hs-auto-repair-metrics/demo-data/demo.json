@@ -1,0 +1,30 @@
+{
+  "orders": [
+    {
+      "tech": "Ray",
+      "labor_sales": 600,
+      "billed_hours": 5,
+      "parts_sales": 900,
+      "parts_cost": 540,
+      "comeback": false
+    },
+    {
+      "tech": "Ray",
+      "labor_sales": 240,
+      "billed_hours": 2,
+      "parts_sales": 300,
+      "parts_cost": 190,
+      "comeback": true
+    },
+    {
+      "tech": "Lu",
+      "labor_sales": 720,
+      "billed_hours": 6,
+      "parts_sales": 400,
+      "parts_cost": 230,
+      "comeback": false
+    }
+  ],
+  "labor_sales": 1560,
+  "hours_clocked": 16
+}

@@ -1,0 +1,53 @@
+{
+  "ideal": {
+    "types": [
+      "restaurant",
+      "cafe"
+    ],
+    "max_miles": 25,
+    "keywords": [
+      "farm-to-table",
+      "seasonal",
+      "local",
+      "chef"
+    ]
+  },
+  "prospects": [
+    {
+      "name": "Hearth & Vine",
+      "type": "restaurant",
+      "miles": 8,
+      "notes": "Farm-to-table, seasonal menu, chef-owned",
+      "contact_name": "Chef Dana"
+    },
+    {
+      "name": "Quick Burger",
+      "type": "restaurant",
+      "miles": 5,
+      "notes": "Fast food chain"
+    },
+    {
+      "name": "Bean There",
+      "type": "cafe",
+      "miles": 12,
+      "notes": "Local, seasonal pastries"
+    },
+    {
+      "name": "Big Box Grocery",
+      "type": "grocery",
+      "miles": 3,
+      "notes": "Corporate buying"
+    },
+    {
+      "name": "Coast Bistro",
+      "type": "restaurant",
+      "miles": 40,
+      "notes": "Seasonal, local seafood, chef tasting menu"
+    }
+  ],
+  "voice": {
+    "tone": "friendly, plain, short",
+    "sign_off": "- Marcus, Ghostline Greens"
+  },
+  "offer": "free tasting box of 4 microgreen varieties"
+}

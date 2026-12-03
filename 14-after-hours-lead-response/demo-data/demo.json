@@ -1,0 +1,40 @@
+{
+  "templates": {
+    "emergency": "Hi {name}, we got your message. For emergencies call our 24/7 line at (555) 010-2020. Next open slots: {slots}.",
+    "booking": "Hi {name}, thanks for reaching out! We can come out at: {slots}. Reply with the time that works.",
+    "general": "Hi {name}, thanks for your message - we'll get back to you first thing in the morning.",
+    "quote": "Hi {name}, thanks! A team member will follow up with a quote.",
+    "_auto_ok": [
+      "emergency",
+      "booking",
+      "general"
+    ]
+  },
+  "slots": [
+    "Tue 8am",
+    "Tue 1pm",
+    "Wed 9am"
+  ],
+  "inquiries": [
+    {
+      "name": "Kim",
+      "at": "2026-12-01T22:14:00",
+      "message": "Our furnace stopped, no heat and it's 20 degrees"
+    },
+    {
+      "name": "Lee",
+      "at": "2026-12-01T21:03:00",
+      "message": "Can you schedule a tune-up next week?"
+    },
+    {
+      "name": "Pat",
+      "at": "2026-12-02T06:40:00",
+      "message": "How much for a new water heater?"
+    },
+    {
+      "name": "Sam",
+      "at": "2026-12-02T07:30:00",
+      "message": "Your tech left and it's still broken. I want a refund."
+    }
+  ]
+}

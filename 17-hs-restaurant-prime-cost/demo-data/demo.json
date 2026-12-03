@@ -1,0 +1,30 @@
+{
+  "avg_covers_by_weekday": {
+    "0": 60,
+    "1": 65,
+    "2": 70,
+    "3": 85,
+    "4": 140,
+    "5": 160,
+    "6": 110
+  },
+  "start": "2027-04-05",
+  "usage_per_cover": {
+    "burger_patty_lb": 0.25,
+    "fries_lb": 0.3,
+    "buns": 0.5
+  },
+  "on_hand": {
+    "burger_patty_lb": 40,
+    "fries_lb": 50,
+    "buns": 80
+  },
+  "avg_check": 24.0,
+  "target_labor_pct": 0.28,
+  "wage": 14.0,
+  "last_week": {
+    "sales": 21500,
+    "cogs": 6880,
+    "labor": 6450
+  }
+}

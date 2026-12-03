@@ -1,0 +1,12 @@
+[project]
+name = "openworks"
+version = "1.0.0"
+description = "16 small-business AI workflows for ChatGPT and Claude, with owner approval on every action"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "."]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib"
+norecursedirs = [".venv", "dist", "node_modules", ".git", "tools"]

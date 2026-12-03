@@ -1,0 +1,28 @@
+{
+  "mine": {
+    "burger": 9.0,
+    "fries": 3.0,
+    "shake": 6.5
+  },
+  "competitors": {
+    "Grill A": {
+      "burger": 11.0,
+      "fries": 3.5,
+      "shake": 5.5
+    },
+    "Diner B": {
+      "burger": 10.5,
+      "fries": 3.25,
+      "shake": 5.75
+    },
+    "Cafe C": {
+      "burger": 12.0,
+      "shake": 6.0
+    }
+  },
+  "unit_cost": {
+    "burger": 3.4,
+    "fries": 0.6,
+    "shake": 1.9
+  }
+}

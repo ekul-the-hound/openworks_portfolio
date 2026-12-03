@@ -1,0 +1,42 @@
+{
+  "base_calls_per_day": 10,
+  "highs": [
+    88,
+    96,
+    99,
+    101,
+    92,
+    85,
+    84
+  ],
+  "lows": [
+    70,
+    74,
+    76,
+    78,
+    72,
+    68,
+    66
+  ],
+  "techs": 3,
+  "customers": [
+    {
+      "name": "Hill",
+      "has_agreement": false,
+      "spend_24mo": 2400,
+      "equipment_age": 14
+    },
+    {
+      "name": "Ortiz",
+      "has_agreement": true,
+      "spend_24mo": 3000,
+      "equipment_age": 12
+    },
+    {
+      "name": "Pope",
+      "has_agreement": false,
+      "spend_24mo": 300,
+      "equipment_age": 3
+    }
+  ]
+}

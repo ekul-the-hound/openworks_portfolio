@@ -1,0 +1,23 @@
+{
+  "contract_date": "2026-11-20",
+  "terms": {
+    "inspection": 10,
+    "appraisal": 21,
+    "financing": 30,
+    "closing": 45
+  },
+  "today": "2026-11-28",
+  "listing_bad": "Quiet lake home in an exclusive neighborhood, perfect for retirees. No kids please.",
+  "listing_good": "3-bed lake home with 120 ft of frontage, covered dock and updated kitchen.",
+  "my_dom": {
+    "12 Cove Ln": 95,
+    "40 Ridge Rd": 30
+  },
+  "market_dom": [
+    40,
+    52,
+    61,
+    48,
+    55
+  ]
+}

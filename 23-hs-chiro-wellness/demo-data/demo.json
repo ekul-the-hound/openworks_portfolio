@@ -1,0 +1,35 @@
+{
+  "plans": [
+    {
+      "visits_prescribed": 12,
+      "visits_done": 12,
+      "status": "complete"
+    },
+    {
+      "visits_prescribed": 12,
+      "visits_done": 4,
+      "status": "inactive"
+    },
+    {
+      "visits_prescribed": 8,
+      "visits_done": 5,
+      "status": "inactive"
+    },
+    {
+      "visits_prescribed": 10,
+      "visits_done": 10,
+      "status": "complete"
+    },
+    {
+      "visits_prescribed": 12,
+      "visits_done": 6,
+      "status": "active"
+    }
+  ],
+  "hour_fill": {
+    "8": 95,
+    "9": 88,
+    "12": 35,
+    "17": 92
+  }
+}

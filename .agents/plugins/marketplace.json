@@ -1,0 +1,16 @@
+{
+  "name": "openworks",
+  "plugins": [
+    {
+      "name": "openworks-workflow-kit",
+      "source": {
+        "path": "./dist/chatgpt-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "avg_sales_by_hour": {
+    "10": 120,
+    "12": 260,
+    "14": 300,
+    "16": 180
+  },
+  "day": "2027-04-10",
+  "units_sold": {
+    "QUARTZ-S": 45,
+    "SOAP-L": 6
+  },
+  "units_received": {
+    "QUARTZ-S": 60,
+    "SOAP-L": 48
+  },
+  "consignment": [
+    {
+      "consignor": "Ella",
+      "item": "print",
+      "price": 120
+    },
+    {
+      "consignor": "Ella",
+      "item": "mug",
+      "price": 30
+    },
+    {
+      "consignor": "Tom",
+      "item": "bowl",
+      "price": 85
+    }
+  ],
+  "listing": "Genuine Arkansas quartz point - natural crystal that heals stress."
+}

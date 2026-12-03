@@ -1,0 +1,47 @@
+{
+  "members": [
+    {
+      "name": "Kay",
+      "visits_last_4w": 1,
+      "visits_prior_4w": 10,
+      "failed_payments": 0,
+      "tenure_months": 14
+    },
+    {
+      "name": "Lou",
+      "visits_last_4w": 9,
+      "visits_prior_4w": 10,
+      "failed_payments": 0,
+      "tenure_months": 20
+    },
+    {
+      "name": "Max",
+      "visits_last_4w": 0,
+      "visits_prior_4w": 3,
+      "failed_payments": 1,
+      "tenure_months": 2
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Kay",
+      "sms_consent": true
+    },
+    {
+      "name": "Max",
+      "sms_consent": false
+    }
+  ],
+  "classes": [
+    {
+      "name": "6am HIIT",
+      "capacity": 20,
+      "avg_attendance": 19
+    },
+    {
+      "name": "2pm Yoga",
+      "capacity": 20,
+      "avg_attendance": 5
+    }
+  ]
+}

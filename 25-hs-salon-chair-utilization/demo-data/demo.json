@@ -1,0 +1,45 @@
+{
+  "visits_by_client": {
+    "Ava": [
+      "2026-08-01",
+      "2026-09-05",
+      "2026-10-08"
+    ],
+    "Ben": [
+      "2026-06-01",
+      "2026-07-02"
+    ],
+    "Cara": [
+      "2026-10-20",
+      "2026-11-22"
+    ],
+    "Dee": [
+      "2026-07-10",
+      "2026-08-12"
+    ]
+  },
+  "today": "2026-12-02",
+  "contacts": [
+    {
+      "name": "Ben",
+      "sms_consent": true
+    },
+    {
+      "name": "Dee",
+      "sms_consent": false
+    },
+    {
+      "name": "Ava",
+      "sms_consent": true,
+      "opted_out": true
+    }
+  ],
+  "capacity_hours": {
+    "Jess": 36,
+    "Mo": 30
+  },
+  "booked_hours": {
+    "Jess": 31,
+    "Mo": 18
+  }
+}

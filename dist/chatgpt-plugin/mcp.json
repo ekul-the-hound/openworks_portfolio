@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "openworks": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "openworks.server"
+      ],
+      "env": {
+        "PYTHONPATH": "${PLUGIN_ROOT}/server",
+        "OPENWORKS_DB": "${PLUGIN_DATA}/openworks.db",
+        "OPENWORKS_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

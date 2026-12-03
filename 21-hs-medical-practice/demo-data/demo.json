@@ -1,0 +1,48 @@
+{
+  "days": [
+    {
+      "weekday": "Tue",
+      "provider": "A",
+      "slots": 40,
+      "booked": 36,
+      "no_shows": 7
+    },
+    {
+      "weekday": "Tue",
+      "provider": "B",
+      "slots": 40,
+      "booked": 34,
+      "no_shows": 6
+    },
+    {
+      "weekday": "Thu",
+      "provider": "A",
+      "slots": 40,
+      "booked": 38,
+      "no_shows": 2
+    }
+  ],
+  "ar_rows": [
+    {
+      "payer": "Medicare",
+      "bucket": "0-30",
+      "amount": 42000
+    },
+    {
+      "payer": "Medicare",
+      "bucket": "90+",
+      "amount": 6000
+    },
+    {
+      "payer": "BCBS",
+      "bucket": "61-90",
+      "amount": 9000
+    },
+    {
+      "payer": "BCBS",
+      "bucket": "0-30",
+      "amount": 21000
+    }
+  ],
+  "bad_input": "Patient: Mary Jones DOB 04/12/1948 no-showed Tuesday"
+}

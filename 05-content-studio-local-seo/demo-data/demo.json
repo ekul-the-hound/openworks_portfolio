@@ -1,0 +1,34 @@
+{
+  "past_posts": [
+    "Fresh peach pie is BACK this weekend! Come early 🍑",
+    "Rainy days call for soup. Tomato basil all day!",
+    "Thank you Fargo for an amazing Saturday!",
+    "New candles just landed - smells like fall in here!"
+  ],
+  "inventory": {
+    "peaches": {
+      "on_hand": 300,
+      "weekly_sales": 100
+    },
+    "candles": {
+      "on_hand": 40,
+      "weekly_sales": 35
+    }
+  },
+  "events": [
+    "Downtown Art Walk Friday"
+  ],
+  "weather": "Rain Saturday",
+  "reviews": [
+    {
+      "stars": 5,
+      "name": "Ann",
+      "text": "Best pie in town"
+    },
+    {
+      "stars": 1,
+      "name": "Rob",
+      "text": "Order was wrong and cold"
+    }
+  ]
+}

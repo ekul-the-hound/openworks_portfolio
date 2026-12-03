@@ -1,0 +1,35 @@
+{
+  "occupied": 41,
+  "licensed_beds": 48,
+  "shifts": [
+    {
+      "caregiver": "C1",
+      "hours": 36
+    },
+    {
+      "caregiver": "C1",
+      "hours": 12
+    },
+    {
+      "caregiver": "C2",
+      "hours": 38
+    }
+  ],
+  "sources": {
+    "Hospital A": {
+      "inquiries": 20,
+      "tours": 8,
+      "move_ins": 2
+    },
+    "Website": {
+      "inquiries": 40,
+      "tours": 10,
+      "move_ins": 4
+    },
+    "Family referral": {
+      "inquiries": 6,
+      "tours": 5,
+      "move_ins": 3
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "estimate": {
+    "materials": 18000,
+    "labor": 14000,
+    "subs": 6000
+  },
+  "actual": {
+    "materials": 19800,
+    "labor": 15500,
+    "subs": 6000
+  },
+  "last_work_dates": {
+    "J-201": "2026-10-01",
+    "J-202": "2026-11-20"
+  },
+  "notice_days": 75,
+  "today": "2026-12-02"
+}

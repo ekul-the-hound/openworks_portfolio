@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "openworks": {
+      "type": "streamable-http",
+      "url": "https://YOUR-HOST/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://YOUR-HOST/oauth/authorize",
+            "tokenUrl": "https://YOUR-HOST/oauth/token",
+            "baseScopes": [
+              "openworks:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

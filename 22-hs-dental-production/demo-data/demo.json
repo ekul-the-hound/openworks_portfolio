@@ -1,0 +1,14 @@
+{
+  "goal_month": 120000,
+  "days_worked": 10,
+  "days_total": 20,
+  "produced": 52000,
+  "scheduled_remaining": 55000,
+  "due_count": 180,
+  "scheduled_count": 117,
+  "deposits_by_payer": {
+    "Delta Dental": 38000,
+    "Cash/self-pay": 21000,
+    "Medicaid": 9000
+  }
+}

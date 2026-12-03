@@ -1,0 +1,51 @@
+{
+  "crops": [
+    {
+      "name": "tomatoes",
+      "price": 3.5,
+      "cost": 1.0,
+      "weight": 1,
+      "shelf_days": 3
+    },
+    {
+      "name": "squash",
+      "price": 2.0,
+      "cost": 0.6,
+      "weight": 1,
+      "shelf_days": 21
+    },
+    {
+      "name": "peaches",
+      "price": 4.0,
+      "cost": 1.5,
+      "weight": 1,
+      "shelf_days": 5
+    }
+  ],
+  "sales_history": {
+    "tomatoes": [
+      42,
+      50,
+      47,
+      55
+    ],
+    "squash": [
+      30,
+      28,
+      35,
+      31
+    ],
+    "peaches": [
+      60,
+      72,
+      65,
+      70
+    ]
+  },
+  "on_hand": {
+    "tomatoes": 90,
+    "squash": 80,
+    "peaches": 120
+  },
+  "truck_capacity_lb": 150
+}

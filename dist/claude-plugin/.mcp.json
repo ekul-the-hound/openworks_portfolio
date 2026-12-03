@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "openworks": {
+      "command": "python",
+      "args": [
+        "-m",
+        "openworks.server"
+      ],
+      "env": {
+        "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/server",
+        "OPENWORKS_DB": "${CLAUDE_PLUGIN_DATA}/openworks.db",
+        "OPENWORKS_DATA": "${CLAUDE_PLUGIN_DATA}"
+      }
+    }
+  }
+}

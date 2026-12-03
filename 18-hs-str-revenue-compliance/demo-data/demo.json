@@ -1,0 +1,49 @@
+{
+  "my_rates": {
+    "2027-04-09": 210,
+    "2027-04-10": 220,
+    "2027-04-11": 190,
+    "2027-01-26": 180,
+    "2027-01-27": 180
+  },
+  "comp_median": {
+    "2027-04-09": 300,
+    "2027-04-10": 420,
+    "2027-04-11": 260,
+    "2027-01-26": 140,
+    "2027-01-27": 140
+  },
+  "booked": [
+    "2027-04-11"
+  ],
+  "payouts": [
+    {
+      "booking": "B1",
+      "amount": 812.4
+    },
+    {
+      "booking": "B2",
+      "amount": 455.0
+    },
+    {
+      "booking": "B3",
+      "amount": 1290.0
+    }
+  ],
+  "deposits": [
+    {
+      "date": "2027-03-03",
+      "amount": 812.4
+    },
+    {
+      "date": "2027-03-05",
+      "amount": 455.0
+    }
+  ],
+  "mgmt_fee_pct": 0.2,
+  "cleaning": 300,
+  "max_occupancy": 8,
+  "license_expires": "2027-02-01",
+  "today": "2026-12-28",
+  "listing": "Lakefront cabin with hot tub - perfect for retirees, adults only. Walk to Oaklawn shuttle."
+}

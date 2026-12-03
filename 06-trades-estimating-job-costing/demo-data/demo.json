@@ -1,0 +1,39 @@
+{
+  "site_notes": "6 outlets, 2 GFCI in kitchen, 40 ft run",
+  "building_age": 60,
+  "price_list": {
+    "outlet": 4.0,
+    "gfci": 22.0,
+    "ft": 0.9
+  },
+  "quote_text": "10 ea 20A breaker $8.50\n2 GFCI receptacle 22.00\n250 ft 12/2 NM-B $0.89\nfreight call for quote 3 days",
+  "jobs": [
+    {
+      "job_no": "J-102",
+      "address": "14 oak st",
+      "customer": "Smith",
+      "budget_remaining": 1000
+    },
+    {
+      "job_no": "J-103",
+      "address": "88 elm ave",
+      "customer": "Garcia",
+      "budget_remaining": 4000
+    }
+  ],
+  "invoice_text": "ABC Drywall - Invoice 5531 - Job J-102, 14 Oak St. Labor and materials. Total: $1,250.00",
+  "bids": [
+    {
+      "job_type": "panel",
+      "won": 1
+    },
+    {
+      "job_type": "panel",
+      "won": 0
+    },
+    {
+      "job_type": "kitchen",
+      "won": 1
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "transactions": [
+    {
+      "date": "2026-11-02",
+      "vendor": "Tractor Supply",
+      "description": "FEED STORE #22",
+      "amount": -412.18
+    },
+    {
+      "date": "2026-11-03",
+      "vendor": "Shell",
+      "description": "FUEL",
+      "amount": -61.4
+    },
+    {
+      "date": "2026-11-05",
+      "vendor": "Canva.com",
+      "description": "CANVA MONTHLY SUBSCR",
+      "amount": -14.99
+    },
+    {
+      "date": "2026-11-09",
+      "vendor": "Shell",
+      "description": "FUEL",
+      "amount": -61.4
+    },
+    {
+      "date": "2026-11-09",
+      "vendor": "Shell",
+      "description": "FUEL",
+      "amount": -61.4
+    },
+    {
+      "date": "2026-11-12",
+      "vendor": "Joe's Diner",
+      "description": "JOES DINER",
+      "amount": -38.2
+    }
+  ],
+  "labeled": [
+    {
+      "vendor": "Tractor Supply",
+      "description": "FEED STORE #22",
+      "category": "Supplies - Feed & Seed"
+    },
+    {
+      "vendor": "Shell",
+      "description": "FUEL",
+      "category": "Car & Truck"
+    },
+    {
+      "vendor": "State Farm",
+      "description": "POLICY 1234",
+      "category": "Insurance"
+    },
+    {
+      "vendor": "Home Depot",
+      "description": "HOME DEPOT 4410",
+      "category": "Repairs & Maintenance"
+    },
+    {
+      "vendor": "Google Workspace",
+      "description": "GOOGLE WORKSPACE",
+      "category": "Software"
+    }
+  ],
+  "this_month": {
+    "revenue": 8000,
+    "expenses": {
+      "Feed": 2410,
+      "Fuel": 600
+    }
+  },
+  "last_month": {
+    "revenue": 8100,
+    "expenses": {
+      "Feed": 2000,
+      "Fuel": 600
+    }
+  }
+}

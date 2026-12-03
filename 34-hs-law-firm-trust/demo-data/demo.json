@@ -1,0 +1,33 @@
+{
+  "bank_balance": 84210.55,
+  "trust_ledger_balance": 84210.55,
+  "client_ledgers": {
+    "Smith": 40000.0,
+    "Lane": 44310.55,
+    "Ortiz": -100.0
+  },
+  "trigger_date": "2026-12-04",
+  "rules": {
+    "answer due": {
+      "days": 30,
+      "business": false
+    },
+    "response to motion": {
+      "days": 14,
+      "business": true
+    }
+  },
+  "holidays": [
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "new_parties": [
+    "Lane, Robert",
+    "Acme LLC"
+  ],
+  "existing_parties": [
+    "Robert Lane",
+    "Lane Robert",
+    "Ozark Bank"
+  ]
+}

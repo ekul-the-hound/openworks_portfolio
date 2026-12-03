@@ -1,0 +1,32 @@
+{
+  "dates": [
+    "2027-04-10",
+    "2027-02-02"
+  ],
+  "base_price": {
+    "Traditional bath": 60,
+    "Massage 60": 110
+  },
+  "revenue": 18400,
+  "rooms": 8,
+  "open_hours": 70,
+  "sold": [
+    {
+      "amount": 120
+    },
+    {
+      "amount": 250
+    },
+    {
+      "amount": 80
+    }
+  ],
+  "redeemed": [
+    {
+      "amount": 120
+    },
+    {
+      "amount": 50
+    }
+  ]
+}

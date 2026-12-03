@@ -1,0 +1,21 @@
+{
+  "dates": [
+    "2027-07-03",
+    "2027-02-02"
+  ],
+  "base_price": 300,
+  "wind_mph": 24,
+  "thunder_pct": 20,
+  "boats": [
+    {
+      "boat": "Pontoon 1",
+      "engine_hours": 412,
+      "last_service_hours": 300
+    },
+    {
+      "boat": "Pontoon 2",
+      "engine_hours": 150,
+      "last_service_hours": 100
+    }
+  ]
+}

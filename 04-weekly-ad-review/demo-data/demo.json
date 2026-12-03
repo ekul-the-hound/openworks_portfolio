@@ -1,0 +1,25 @@
+{
+  "campaigns": {
+    "meta_prospecting": {
+      "clicks": 1200,
+      "conv": 30,
+      "value": 60
+    },
+    "google_search": {
+      "clicks": 900,
+      "conv": 45,
+      "value": 60
+    },
+    "tiktok_test": {
+      "clicks": 80,
+      "conv": 1,
+      "value": 60
+    }
+  },
+  "current_spend": {
+    "meta_prospecting": 400,
+    "google_search": 400,
+    "tiktok_test": 100
+  },
+  "weekly_budget": 900
+}

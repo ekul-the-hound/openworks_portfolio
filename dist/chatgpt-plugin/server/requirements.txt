@@ -1,0 +1,5 @@
+# Workflow engines run on the Python standard library (3.10+).
+mcp>=2.3,<3        # MCP server for Claude and ChatGPT
+pytest>=8
+# Optional integrations (install when you wire them up):
+# plaid-python, stripe, squareup, facebook-business, google-ads

@@ -1,0 +1,52 @@
+{
+  "pos": [
+    {
+      "po": "PO-1",
+      "sku": "MUG-01",
+      "qty": 100,
+      "price": 4.0
+    },
+    {
+      "po": "PO-1",
+      "sku": "BOX-02",
+      "qty": 50,
+      "price": 1.2
+    }
+  ],
+  "shipments": [
+    {
+      "po": "PO-1",
+      "sku": "MUG-01",
+      "qty": 90
+    },
+    {
+      "po": "PO-1",
+      "sku": "BOX-02",
+      "qty": 50
+    }
+  ],
+  "invoices": [
+    {
+      "invoice": "INV-77",
+      "po": "PO-1",
+      "sku": "MUG-01",
+      "qty": 100,
+      "price": 4.0
+    },
+    {
+      "invoice": "INV-77",
+      "po": "PO-1",
+      "sku": "BOX-02",
+      "qty": 50,
+      "price": 1.35
+    },
+    {
+      "invoice": "INV-78",
+      "po": "PO-9",
+      "sku": "LID-03",
+      "qty": 10,
+      "price": 2.0
+    }
+  ],
+  "vendor": "Acme Supply"
+}

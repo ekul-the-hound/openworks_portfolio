@@ -1,0 +1,69 @@
+{
+  "rate_card": {
+    "ground": {
+      "2": [
+        [
+          5,
+          9.0
+        ],
+        [
+          10,
+          12.0
+        ],
+        [
+          20,
+          16.0
+        ]
+      ],
+      "5": [
+        [
+          5,
+          11.0
+        ],
+        [
+          10,
+          15.0
+        ],
+        [
+          20,
+          21.0
+        ]
+      ]
+    }
+  },
+  "residential_fee": 4.5,
+  "shipments": [
+    {
+      "tracking": "1Z001",
+      "service": "ground",
+      "zone": 2,
+      "weight_lb": 4,
+      "billed": 9.0,
+      "residential": false
+    },
+    {
+      "tracking": "1Z002",
+      "service": "ground",
+      "zone": 5,
+      "weight_lb": 8,
+      "billed": 22.75,
+      "residential": true
+    },
+    {
+      "tracking": "1Z003",
+      "service": "ground",
+      "zone": 2,
+      "weight_lb": 12,
+      "billed": 19.0,
+      "residential": false
+    },
+    {
+      "tracking": "1Z003",
+      "service": "ground",
+      "zone": 2,
+      "weight_lb": 12,
+      "billed": 19.0,
+      "residential": false
+    }
+  ]
+}

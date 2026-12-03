@@ -1,0 +1,34 @@
+{
+  "clients": [
+    {
+      "name": "Taco Shack",
+      "days_since_bank_sync": 1,
+      "uncategorized": 8,
+      "missing_w9": 0,
+      "unreconciled_accounts": 0,
+      "docs_requested_open": 0
+    },
+    {
+      "name": "Lake Rentals LLC",
+      "days_since_bank_sync": 20,
+      "uncategorized": 140,
+      "missing_w9": 2,
+      "unreconciled_accounts": 2,
+      "docs_requested_open": 1
+    },
+    {
+      "name": "Spa Row",
+      "days_since_bank_sync": 3,
+      "uncategorized": 30,
+      "missing_w9": 1,
+      "unreconciled_accounts": 0,
+      "docs_requested_open": 0
+    }
+  ],
+  "season": {
+    "returns_expected": 400,
+    "hours_per_return": 3,
+    "staff": 4,
+    "weeks": 12
+  }
+}

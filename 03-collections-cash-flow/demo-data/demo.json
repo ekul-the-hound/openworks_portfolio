@@ -1,0 +1,45 @@
+{
+  "invoices": [
+    {
+      "id": 101,
+      "customer": "Smith Co",
+      "amount": 1200,
+      "days_past_due": 10,
+      "avg_days_late": 12,
+      "late_ratio": 0.5,
+      "sms_consent": false
+    },
+    {
+      "id": 102,
+      "customer": "Lane Cafe",
+      "amount": 340,
+      "days_past_due": 2,
+      "avg_days_late": 1,
+      "late_ratio": 0.1,
+      "sms_consent": true
+    },
+    {
+      "id": 103,
+      "customer": "Bell Builders",
+      "amount": 5600,
+      "days_past_due": 35,
+      "avg_days_late": 25,
+      "late_ratio": 0.8,
+      "sms_consent": true
+    }
+  ],
+  "paid": [
+    {
+      "customer": "Smith Co",
+      "issued": "2026-09-01",
+      "due": "2026-10-01",
+      "paid_on": "2026-10-20"
+    },
+    {
+      "customer": "Lane Cafe",
+      "issued": "2026-09-05",
+      "due": "2026-10-05",
+      "paid_on": "2026-10-04"
+    }
+  ]
+}

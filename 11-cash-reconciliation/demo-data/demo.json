@@ -1,0 +1,54 @@
+{
+  "pos_days": [
+    {
+      "location": "Main St",
+      "date": "2026-11-01",
+      "cash": 820.0,
+      "card": 2410.5
+    },
+    {
+      "location": "Main St",
+      "date": "2026-11-02",
+      "cash": 640.0,
+      "card": 1980.0
+    },
+    {
+      "location": "Airport",
+      "date": "2026-11-01",
+      "cash": 300.0,
+      "card": 3100.0
+    }
+  ],
+  "deposits": [
+    {
+      "location": "Main St",
+      "date": "2026-11-02",
+      "amount": 820.0,
+      "type": "cash"
+    },
+    {
+      "location": "Main St",
+      "date": "2026-11-03",
+      "amount": 2410.5,
+      "type": "card"
+    },
+    {
+      "location": "Main St",
+      "date": "2026-11-03",
+      "amount": 612.0,
+      "type": "cash"
+    },
+    {
+      "location": "Main St",
+      "date": "2026-11-04",
+      "amount": 1980.0,
+      "type": "card"
+    },
+    {
+      "location": "Airport",
+      "date": "2026-11-03",
+      "amount": 3100.0,
+      "type": "card"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "docs": {
+    "SOP-12 Press die change.md": "To change the press die: 1) Shut down press and apply lockout tagout at panel P3. 2) Remove the four retaining bolts with the 19mm socket. 3) Use the die cart to slide the die out. 4) Install the new die, torque bolts to 85 ft-lb. 5) Run three test parts and check against drawing D-440.",
+    "Drawings index.md": "Drawing D-440 bracket, rev C, stored in Drive/Drawings/Brackets. Drawing D-512 hinge plate, rev A, stored in Drive/Drawings/Hinges.",
+    "Shipping SOP.md": "Orders ship at 3pm daily. Pallets over 1000 lb go LTL with Estes. Small parcels ship UPS ground."
+  }
+}

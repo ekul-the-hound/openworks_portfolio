@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "sku": "WELL-VODKA",
+      "sold_units": 400,
+      "oz_per_unit": 1.5,
+      "start_oz": 900,
+      "received_oz": 600,
+      "end_oz": 780
+    },
+    {
+      "sku": "BOURBON-1",
+      "sold_units": 200,
+      "oz_per_unit": 1.5,
+      "start_oz": 500,
+      "received_oz": 0,
+      "end_oz": 198
+    },
+    {
+      "sku": "IPA-KEG",
+      "sold_units": 600,
+      "oz_per_unit": 16,
+      "start_oz": 3968,
+      "received_oz": 7936,
+      "end_oz": 2200
+    }
+  ],
+  "base_units_per_day": {
+    "IPA-KEG": 1.2,
+    "LAGER-KEG": 1.5
+  },
+  "event_date": "2027-04-10",
+  "on_hand": {
+    "IPA-KEG": 1,
+    "LAGER-KEG": 1
+  },
+  "case": {
+    "IPA-KEG": 1,
+    "LAGER-KEG": 1
+  },
+  "promos": [
+    "Derby Day bottomless mimosas!",
+    "Race day bourbon flight - three pours, $18"
+  ]
+}

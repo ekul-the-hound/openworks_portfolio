@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openworks-workflow-kit",
+  "version": "1.1.0",
+  "description": "36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
+  "author": {
+    "name": "Luke Brunson"
+  },
+  "homepage": "https://github.com/ekul-the-hound/openworks_portfolio",
+  "repository": "https://github.com/ekul-the-hound/openworks_portfolio",
+  "license": "MIT",
+  "keywords": [
+    "small-business",
+    "quickbooks",
+    "square",
+    "shopify",
+    "hot-springs",
+    "workflows"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/connect-business-systems/SKILL.md",
+      "interface": {
+        "displayName": "OpenWorks Workflow Kit",
+        "shortDescription": "36 owner-run AI workflows for small businesses",
+        "longDescription": "36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
+        "developerName": "Luke Brunson",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/ekul-the-hound/openworks_portfolio",
+        "defaultPrompt": [
+          "Use the OpenWorks kit to connect my QuickBooks and Square.",
+          "Run this week's restaurant prime-cost plan for Derby week."
+        ],
+        "brandColor": "#10A37F"
+      }
+    }
+  }
+}

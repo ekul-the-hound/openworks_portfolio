@@ -1,0 +1,14 @@
+{
+  "name": "openworks",
+  "owner": {
+    "name": "Luke Brunson"
+  },
+  "plugins": [
+    {
+      "name": "openworks-workflow-kit",
+      "source": "./dist/claude-plugin",
+      "description": "36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
+      "version": "1.1.0"
+    }
+  ]
+}
