@@ -191,9 +191,9 @@ For Claude Desktop without the plugin system, add this to `%APPDATA%\Claude\clau
 - [x] OAuth login for the remote server: JWT verification against any OIDC provider, an owner-only approval permission, and the server refuses to run publicly without login
 - [x] Measured-pilot kit: plan, consent form, measurement sheet and `pilot_*` tools that produce a before/after report
 - [x] First real pilot result with a local business (run with [pilot/PILOT_PLAN.md](pilot/PILOT_PLAN.md))
-- [x] First live connection to a real account: **Stripe**
-- [ ] Live connections to real QuickBooks, Square and Shopify accounts (tested against recorded API formats so far)
-- [ ] Real Auth0 tenant sign-in end to end (tested with real JWTs and a real HTTP server so far)
+- [x] Live connections to real accounts: **Stripe** and **Shopify**
+- [x] Real Auth0 tenant sign-in end to end
+- [ ] Live connections to real QuickBooks and Square accounts (tested against recorded API formats so far)
 
 **Still to verify before publishing:**
 - the `policy` values in `.agents/plugins/marketplace.json` (OpenAI's docs name the fields; the values here are placeholders)
