@@ -1,6 +1,6 @@
 # OpenWorks Workflow Kit
 
-**36 AI workflows that small-business owners can run themselves on ChatGPT Business or Claude: 16 general workflows plus 20 designed for the most common business types in Hot Springs, Arkansas. Each one has an owner guide, QuickBooks / Square / Shopify connection slots, demo data, automated quality checks and an approval step before anything is sent, paid or posted.**
+**37 AI workflows that small-business owners can run themselves on ChatGPT Business or Claude: 16 general workflows plus 21 designed for the most common business types in Hot Springs, Arkansas. Each one has an owner guide, QuickBooks / Square / Shopify connection slots, demo data, automated quality checks and an approval step before anything is sent, paid or posted.**
 
 Built for the way OpenWorks partners work: sit down with an owner, pick the problem *they* care about, set the workflow up together in an afternoon, and leave them able to run it on their own.
 
@@ -47,7 +47,7 @@ Each folder is self-contained: `OWNER_GUIDE.md`, `skills/<name>/SKILL.md`, `demo
 
 **Why these:** most map directly to published small-business results, such as inventory dashboards, vendor price checks (hours down to 15–20 minutes), PO-to-shipping matching that caught chargebacks, voice-matched outreach (reply rate 20% → 75%), cash reconciliation (94% less time) and after-hours lead response. Those figures are the businesses' own reported numbers from OpenAI and Anthropic customer stories. They are not results of this kit, and each owner guide has a before/after table for measuring your own.
 
-## Hot Springs, Arkansas: 20 business types
+## Hot Springs, Arkansas: 21 workflows for 20 business types
 
 Garland County has about 2,950 employer businesses plus about 8,800 one-person businesses (Census CBP and Nonemployer Statistics, 2023). Its economy runs on tourism (about 9.7 million visitors a year), health care and home services. These 20 workflows cover the business types that make up most of that economy. They were designed from scratch around one shared asset no vendor tool offers: a **Hot Springs demand calendar** (`hs_demand_calendar`) that combines the Oaklawn 2026–27 race meet and stakes (Arkansas Derby: April 10, 2027), lake season, the January–February lull, holidays and a local-events list with each business's own history.
 
@@ -73,6 +73,7 @@ Garland County has about 2,950 employer businesses plus about 8,800 one-person b
 | 34 | [Law Firm Trust Reconciliation & Deadlines](34-hs-law-firm-trust/OWNER_GUIDE.md) | Reconciled by the 10th |
 | 35 | [Accounting Firm Multi-Client Close Board](35-hs-cpa-close-board/OWNER_GUIDE.md) | Clients closed by day 10 |
 | 36 | [Gym & Studio Churn Early Warning](36-hs-fitness-churn/OWNER_GUIDE.md) | Monthly churn % |
+| 37 | [Gym Owner & Personal Trainer Operations](37-hs-gym-trainer-ops/OWNER_GUIDE.md) | Package renewals; trainer utilization |
 
 **Built-in guardrails for these industries:**
 - Medical and dental workflows refuse patient data (ChatGPT Business has no BAA).
@@ -103,19 +104,19 @@ Custom GPTs are being retired (December 11, 2026) and Agent Builder and hosted E
 | Piece | ChatGPT | Claude |
 |---|---|---|
 | Instructions | Skill (`SKILL.md`, open Agent Skills standard) | Same `SKILL.md` |
-| Tools | MCP server (77 tools) in a portable Agent Plugins 1.0 bundle (`dist/chatgpt-plugin/`) | Same server in a Claude plugin (`dist/claude-plugin/`) |
+| Tools | MCP server (80 tools) in a portable Agent Plugins 1.0 bundle (`dist/chatgpt-plugin/`) | Same server in a Claude plugin (`dist/claude-plugin/`) |
 | Recurring runs | Workspace Agent with schedule + approvals | Scheduled task |
 | Quality checks | `evals/` (pytest, portable) | Same |
 
 ```
 openworks/                        ← this folder
 ├── 00-connect-your-systems/       ← QuickBooks / Square / Shopify setup
-├── 01-… 16-  general workflows   17-… 36-  Hot Springs workflows
+├── 01-… 16-  general workflows   17-… 37-  Hot Springs workflows
 │   ├── OWNER_GUIDE.md            ← start here (setup, routine, approvals, workshop)
 │   ├── skills/<name>/SKILL.md    ← instructions ChatGPT/Claude follow
 │   ├── demo-data/demo.json       ← fictional business to practice on
 │   └── evals/test_*.py           ← automated checks
-├── openworks/                    ← Python engines + MCP server (77 tools)
+├── openworks/                    ← Python engines + MCP server (80 tools)
 ├── connections.example.json      ← where each business's systems are declared
 ├── dist/chatgpt-plugin/          ← plugin bundle for ChatGPT/Codex
 ├── dist/claude-plugin/           ← plugin bundle for Claude
@@ -172,7 +173,7 @@ For Claude Desktop without the plugin system, add this to `%APPDATA%\Claude\clau
 
 ## Status and roadmap
 
-- [x] 36 workflows (16 general + 20 Hot Springs), 77 MCP tools, owner guides, skills, demo data, 114 automated checks
+- [x] 37 workflows (16 general + 21 Hot Springs), 80 MCP tools, owner guides, skills, demo data, 119 automated checks
 - [x] QuickBooks / Square / Shopify connection slots (official connector → adapter → CSV)
 - [x] Plugin bundles in OpenAI's portable Agent Plugins 1.0 format and Claude's plugin format, validated on every build
 - [x] Approval queue + audit log for every outbound action

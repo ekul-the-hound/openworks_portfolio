@@ -253,7 +253,7 @@ def build_plugins():
     dist = ROOT / "dist"
     if dist.exists():
         shutil.rmtree(dist)
-    desc = ("36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square "
+    desc = ("37 small-business AI workflows (16 general + 21 for Hot Springs, AR business types) with QuickBooks, Square "
             "and Shopify connection slots and owner approval on every action.")
     for target in ("chatgpt-plugin", "claude-plugin"):
         p = dist / target
@@ -281,7 +281,7 @@ def build_plugins():
             "onboardingSkill": "./skills/connect-business-systems/SKILL.md",
             "interface": {
                 "displayName": "OpenWorks Workflow Kit",
-                "shortDescription": "36 owner-run AI workflows for small businesses",
+                "shortDescription": "37 owner-run AI workflows for small businesses",
                 "longDescription": desc,
                 "developerName": "Luke Brunson",
                 "category": "Productivity",

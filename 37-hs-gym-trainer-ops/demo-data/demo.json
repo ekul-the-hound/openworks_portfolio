@@ -1,0 +1,159 @@
+{
+  "today": "2026-12-03",
+  "packages": [
+    {
+      "client": "Ana",
+      "trainer": "Cole",
+      "sessions_bought": 12,
+      "sessions_used": 11,
+      "expires": "2027-02-01",
+      "price": 720
+    },
+    {
+      "client": "Bo",
+      "trainer": "Cole",
+      "sessions_bought": 10,
+      "sessions_used": 4,
+      "expires": "2026-12-12",
+      "price": 650
+    },
+    {
+      "client": "Cy",
+      "trainer": "Dani",
+      "sessions_bought": 20,
+      "sessions_used": 8,
+      "expires": "2027-04-01",
+      "price": 1100
+    }
+  ],
+  "sessions": [
+    {
+      "trainer": "Cole",
+      "client": "Ana",
+      "hours": 1,
+      "price": 60
+    },
+    {
+      "trainer": "Cole",
+      "client": "Bo",
+      "hours": 1,
+      "price": 65
+    },
+    {
+      "trainer": "Dani",
+      "client": "Cy",
+      "hours": 1,
+      "price": 55
+    },
+    {
+      "trainer": "Dani",
+      "client": "Cy",
+      "hours": 1,
+      "price": 55
+    }
+  ],
+  "comp": {
+    "Cole": {
+      "type": "per_session",
+      "rate": 30
+    },
+    "Dani": {
+      "type": "split",
+      "rate": 0.6
+    }
+  },
+  "available_hours": {
+    "Cole": 20,
+    "Dani": 10
+  },
+  "clients": [
+    {
+      "client": "Ana",
+      "scheduled_4w": 8,
+      "attended_4w": 8
+    },
+    {
+      "client": "Bo",
+      "scheduled_4w": 8,
+      "attended_4w": 4
+    }
+  ],
+  "log": [
+    {
+      "client": "Ana",
+      "exercise": "Goblet squat",
+      "weight": 40,
+      "target_reps": [
+        8,
+        12
+      ],
+      "reps": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "client": "Bo",
+      "exercise": "DB bench",
+      "weight": 30,
+      "target_reps": [
+        8,
+        12
+      ],
+      "reps": [
+        9,
+        7,
+        6
+      ],
+      "upper_body": true
+    },
+    {
+      "client": "Cy",
+      "exercise": "Deadlift",
+      "weight": 135,
+      "target_reps": [
+        5,
+        8
+      ],
+      "reps": [
+        8,
+        8,
+        8
+      ],
+      "pain_reported": true
+    }
+  ],
+  "leads": [
+    {
+      "source": "Instagram",
+      "booked_trial": true,
+      "showed": true,
+      "joined": false
+    },
+    {
+      "source": "Instagram",
+      "booked_trial": false,
+      "showed": false,
+      "joined": false
+    },
+    {
+      "source": "Member referral",
+      "booked_trial": true,
+      "showed": true,
+      "joined": true
+    },
+    {
+      "source": "Member referral",
+      "booked_trial": true,
+      "showed": true,
+      "joined": true
+    },
+    {
+      "source": "Google",
+      "booked_trial": true,
+      "showed": false,
+      "joined": false
+    }
+  ]
+}

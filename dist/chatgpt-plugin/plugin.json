@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openworks-workflow-kit",
   "version": "1.1.0",
-  "description": "36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
+  "description": "37 small-business AI workflows (16 general + 21 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
   "author": {
     "name": "Luke Brunson"
   },
@@ -22,8 +22,8 @@
       "onboardingSkill": "./skills/connect-business-systems/SKILL.md",
       "interface": {
         "displayName": "OpenWorks Workflow Kit",
-        "shortDescription": "36 owner-run AI workflows for small businesses",
-        "longDescription": "36 small-business AI workflows (16 general + 20 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
+        "shortDescription": "37 owner-run AI workflows for small businesses",
+        "longDescription": "37 small-business AI workflows (16 general + 21 for Hot Springs, AR business types) with QuickBooks, Square and Shopify connection slots and owner approval on every action.",
         "developerName": "Luke Brunson",
         "category": "Productivity",
         "capabilities": [

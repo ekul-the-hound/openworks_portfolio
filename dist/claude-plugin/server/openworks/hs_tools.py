@@ -5,7 +5,7 @@ from mcp.types import ToolAnnotations
 
 from .platform import calendar as cal, compliance, connections
 from .hotsprings import (restaurant, str_host, lodging, bar, medical, dental, chiro, spa, salon, realestate, hvac,
-                         contractor, lawn, auto, retail, marina, seniorcare, law, cpa, fitness)
+                         contractor, lawn, auto, retail, marina, seniorcare, law, cpa, fitness, trainer)
 
 READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
@@ -256,3 +256,23 @@ def register(mcp, approvals, conn):
     def hs_fitness_churn(members: list[dict], contacts: list[dict], hour: int, classes: list[dict] | None = None) -> dict:
         """At-risk members (with whether a text is allowed) and class-fill actions."""
         return {"at_risk": fitness.at_risk(members, contacts, hour), "classes": fitness.class_fill(classes or [])}
+
+    # ---------------- 37 gym owners & personal trainers ----------------
+    @tool
+    def hs_trainer_packages(packages: list[dict], today: str) -> dict:
+        """Client packages: who to renew, sessions about to expire, and prepaid-session liability.
+        packages: {client, trainer, sessions_bought, sessions_used, expires, price}."""
+        return {"packages": trainer.package_status(packages, today), "deferred_revenue": trainer.deferred_revenue(packages)}
+
+    @tool
+    def hs_trainer_payouts(sessions: list[dict], comp: dict[str, dict], available_hours: dict[str, float]) -> dict:
+        """Trainer pay (per-session or % split), gym share and utilization.
+        sessions: {trainer, client, hours, price}; comp: {trainer: {type: per_session|split, rate}}."""
+        return trainer.trainer_payouts(sessions, comp, available_hours)
+
+    @tool
+    def hs_trainer_clients(clients: list[dict], log: list[dict], leads: list[dict] | None = None) -> dict:
+        """Client attendance check-ins, next-session load suggestions (trainer approves; pain stops progression)
+        and lead -> trial -> member conversion by source."""
+        return {"adherence": trainer.adherence(clients), "progression": trainer.progression(log),
+                "funnel": trainer.trial_funnel(leads or [])}

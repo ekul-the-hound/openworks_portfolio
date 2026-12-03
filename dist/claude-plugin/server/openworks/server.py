@@ -40,7 +40,7 @@ WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint
 mcp = MCPServer(
     name="openworks",
     instructions=(
-        "OpenWorks: 36 small-business workflows (16 general + 20 for Hot Springs, AR business types) (farm, books, collections, ads, content, trades, PO matching, freight audit, "
+        "OpenWorks: 37 small-business workflows (16 general + 21 for Hot Springs, AR business types) (farm, books, collections, ads, content, trades, PO matching, freight audit, "
         "vendor prices, inventory, cash reconciliation, competitor pricing, B2B outreach, lead response, knowledge base, scheduling). "
         "Tools that would message customers, publish posts or change budgets only QUEUE an approval; "
         "nothing is sent until the owner approves it with decide_approval."
